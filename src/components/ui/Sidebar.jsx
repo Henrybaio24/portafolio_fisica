@@ -5,11 +5,9 @@ import { useScrollSpy } from "../../hooks/useScrollSpy";
 import { navSections } from "../../data/navigation";
 import { palette } from "../../data/palette";
 
-// El menú muestra exactamente lo que dice data/navigation.js
 export const menuSections = navSections;
 const menuIds = menuSections.map((s) => s.id);
 
-// Icono de cada sección (por id). Si agregas una sección nueva, añade su icono aquí.
 const icons = {
   portada: House,
   sobre: User,
@@ -17,7 +15,6 @@ const icons = {
   trabajos: FolderOpen,
 };
 
-/* ---------- Animación: tu AtomMark (ya trae su propia animación) ---------- */
 function SidebarAtom() {
   return (
     <div
@@ -38,7 +35,6 @@ function SidebarAtom() {
   );
 }
 
-/* ------------------ Opción del menú con animación ------------------ */
 const accentA = (a) => `rgba(${palette.accentRgb},${a})`;
 const T = { duration: 0.2, ease: "easeOut" };
 
@@ -109,12 +105,11 @@ function Sidebar({ open, onClose }) {
 
   const scrollTo = (id) => {
     document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
-    onClose?.();
+    if (!window.matchMedia("(min-width: 1024px)").matches) onClose?.();
   };
 
   return (
     <>
-      {/* Fondo oscuro al abrir el menú en móvil */}
       {open && (
         <div
           className="fixed inset-0 top-16 z-30 bg-black/60 lg:hidden"
@@ -124,7 +119,7 @@ function Sidebar({ open, onClose }) {
       )}
 
       <aside
-        className={`fixed top-16 bottom-0 left-0 z-30 w-60 py-6 px-3 transition-transform duration-300 lg:translate-x-0 ${
+        className={`fixed top-16 bottom-0 left-0 z-30 w-60 py-6 px-3 transition-transform duration-300 ${
           open ? "translate-x-0" : "-translate-x-full"
         }`}
         style={{

@@ -1,6 +1,11 @@
 import { useState, useEffect } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { GraduationCap, Mail } from "lucide-react";
+import {
+  GraduationCap,
+  Mail,
+  PanelLeftClose,
+  PanelLeftOpen,
+} from "lucide-react";
 import { useScrollSpy } from "../../hooks/useScrollSpy";
 import { navSections } from "../../data/navigation";
 import GithubIcon from "./GithubIcon";
@@ -27,7 +32,7 @@ function SocialLink({ href, label, children }) {
 
 const sectionIds = navSections.map((s) => s.id);
 
-function Navbar({ onMenuClick }) {
+function Navbar({ onMenuClick, menuOpen }) {
   const activeId = useScrollSpy(sectionIds);
 
   const enPortada = activeId === "portada";
@@ -35,6 +40,9 @@ function Navbar({ onMenuClick }) {
     ? profile.universidad
     : (navSections.find((s) => s.id === activeId)?.label ??
       profile.universidad);
+
+  const menuLabel = menuOpen ? "Cerrar menú" : "Abrir menú";
+
   return (
     <>
       <ScrollProgress />
@@ -46,49 +54,70 @@ function Navbar({ onMenuClick }) {
           borderBottom: "1px solid rgba(255,255,255,0.08)",
         }}
       >
-        <button
-          onClick={onMenuClick}
-          className="lg:hidden p-2 -ml-2"
-          style={{ color: palette.text }}
-          aria-label="Abrir menú"
-        >
-          <svg
-            width="24"
-            height="24"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.8"
-            strokeLinecap="round"
-          >
-            <path d="M4 6h16M4 12h16M4 18h16" />
-          </svg>
-        </button>
+        {/* Bloque izquierdo: en lg mide lo mismo que el sidebar (12.25rem) */}
+        <div className="flex items-center gap-2 shrink-0 lg:w-[12.25rem] lg:justify-between">
+          {/* Logo: tamaño fijo y sin recorte */}
+          <div className="hidden sm:flex flex-col leading-none">
+            <span
+              className="font-body font-semibold uppercase whitespace-nowrap"
+              style={{
+                color: palette.muted,
+                fontSize: "0.58rem",
+                letterSpacing: "0.18em",
+              }}
+            >
+              Portafolio
+            </span>
+            <span
+              className="font-display font-bold mt-1 whitespace-nowrap"
+              style={{
+                color: palette.text,
+                fontSize: "1rem",
+                letterSpacing: "-0.02em",
+              }}
+            >
+              Física <span style={{ color: palette.accent }}>Aplicada</span>
+            </span>
+          </div>
 
-        <div className="hidden sm:flex flex-col leading-none shrink-0">
-          <span
-            className="font-body font-semibold uppercase"
-            style={{
-              color: palette.muted,
-              fontSize: "0.62rem",
-              letterSpacing: "0.22em",
-            }}
+          {/* Botón de menú (desktop) */}
+          <button
+            onClick={onMenuClick}
+            className="hidden lg:flex shrink-0 p-1.5 rounded-lg transition-colors hover:bg-white/5"
+            style={{ color: palette.text }}
+            aria-label={menuLabel}
+            title={menuLabel}
           >
-            Portafolio
-          </span>
-          <span
-            className="font-display font-bold mt-1"
-            style={{
-              color: palette.text,
-              fontSize: "clamp(1rem, 2vw, 1.3rem)",
-              letterSpacing: "-0.02em",
-            }}
+            {menuOpen ? (
+              <PanelLeftClose size={22} strokeWidth={1.8} />
+            ) : (
+              <PanelLeftOpen size={22} strokeWidth={1.8} />
+            )}
+          </button>
+
+          {/* Botón hamburguesa (móvil) */}
+          <button
+            onClick={onMenuClick}
+            className="lg:hidden shrink-0 p-2 -ml-2 sm:ml-0"
+            style={{ color: palette.text }}
+            aria-label={menuLabel}
           >
-            Física <span style={{ color: palette.accent }}>Aplicada</span>
-          </span>
+            <svg
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.8"
+              strokeLinecap="round"
+            >
+              <path d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
         </div>
 
-        <div className="hidden xl:flex absolute left-1/2 -translate-x-1/2 pointer-events-none">
+        {/* Texto central: solo en pantallas muy anchas para que no choque */}
+        <div className="hidden 2xl:flex absolute left-1/2 -translate-x-1/2 pointer-events-none">
           <AnimatePresence mode="wait">
             <motion.p
               key={textoCentro}
@@ -108,6 +137,7 @@ function Navbar({ onMenuClick }) {
           </AnimatePresence>
         </div>
 
+        {/* Lado derecho: nombre + redes */}
         <div className="ml-auto min-w-0 flex items-center gap-3">
           <div className="min-w-0 flex items-center gap-2">
             <GraduationCap
@@ -120,7 +150,7 @@ function Navbar({ onMenuClick }) {
               className="font-body font-semibold truncate"
               style={{
                 color: palette.text,
-                fontSize: "clamp(0.75rem, 1.4vw, 0.95rem)",
+                fontSize: "clamp(0.75rem, 1.2vw, 0.95rem)",
               }}
             >
               {profile.nombre}

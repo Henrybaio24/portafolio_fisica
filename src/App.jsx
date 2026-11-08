@@ -15,11 +15,12 @@ import { precargarContenido } from "./hooks/useContenido";
 import { marcarBienvenida, yaVioBienvenida } from "./utils/bienvenida";
 import { palette } from "./data/palette";
 
-const CARGA_MINIMA_MS = 900;
-const CARGA_MAXIMA_MS = 7000;
+const CARGA_MINIMA_MS = 900; // la pantalla de carga se ve al menos este tiempo (evita parpadeos)
+const CARGA_MAXIMA_MS = 7000; // si algo tarda más, se entra igual
 
 const esperar = (ms) => new Promise((r) => setTimeout(r, ms));
 
+// Se vuelve true cuando ya están los datos del Sheet y las fuentes
 function useListo() {
   const [listo, setListo] = useState(false);
 
@@ -45,8 +46,20 @@ function App() {
   useFonts();
   const listo = useListo();
 
+  // La bienvenida se muestra la primera vez y de nuevo pasados unos días
   const [entered, setEntered] = useState(() => yaVioBienvenida());
-  const [menuOpen, setMenuOpen] = useState(false);
+  // En computadora el menú empieza abierto; en celular, cerrado
+  const [menuOpen, setMenuOpen] = useState(
+    () => window.matchMedia("(min-width: 1024px)").matches,
+  );
+
+  // Si cambia el tamaño de la ventana, el menú se ajusta al nuevo tamaño
+  useEffect(() => {
+    const pantalla = window.matchMedia("(min-width: 1024px)");
+    const alCambiar = (e) => setMenuOpen(e.matches);
+    pantalla.addEventListener("change", alCambiar);
+    return () => pantalla.removeEventListener("change", alCambiar);
+  }, []);
 
   useEffect(() => {
     document.documentElement.style.scrollBehavior = "smooth";
@@ -56,6 +69,7 @@ function App() {
     <div style={{ backgroundColor: palette.bg, color: palette.text }}>
       <AnimatePresence mode="wait">
         {!entered && (
+          /* 1. Pantalla de bienvenida con el botón Ingresar */
           <motion.div
             key="bienvenida"
             exit={{ opacity: 0, scale: 1.03 }}
@@ -71,6 +85,7 @@ function App() {
         )}
 
         {entered && !listo && (
+          /* 2. Pantalla de carga: solo si los datos aún no están listos */
           <motion.div
             key="cargando"
             exit={{ opacity: 0 }}
@@ -81,16 +96,24 @@ function App() {
         )}
 
         {entered && listo && (
+          /* 3. El sitio: barra, menú izquierdo y secciones */
           <motion.div
             key="sitio"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.6 }}
           >
-            <Navbar onMenuClick={() => setMenuOpen((v) => !v)} />
+            <Navbar
+              onMenuClick={() => setMenuOpen((v) => !v)}
+              menuOpen={menuOpen}
+            />
             <Sidebar open={menuOpen} onClose={() => setMenuOpen(false)} />
 
-            <main className="pt-16 lg:ml-60 overflow-x-clip">
+            <main
+              className={`pt-16 overflow-x-clip transition-[margin] duration-300 ${
+                menuOpen ? "lg:ml-60" : "lg:ml-0"
+              }`}
+            >
               <Portada />
               <Sobre />
               <Silabo />

@@ -26,7 +26,10 @@ const masNuevoPrimero = (a, b) => (b.fecha || "").localeCompare(a.fecha || "");
 async function cargar() {
     if (!usarSheet) return local;
 
-    const filas = (await leerHoja(urlArchivos)).filter(esVisible);
+    // Todas las filas, incluidas las que tienen visible = NO
+    const todasLasFilas = await leerHoja(urlArchivos);
+    // Solo las visibles: para trabajos y sílabo
+    const filas = todasLasFilas.filter(esVisible);
 
     const trabajos = filas
         .filter((f) => f.seccion === "trabajo")
@@ -42,10 +45,13 @@ async function cargar() {
             vista: null, // la imagen previa sale sola del enlace de Drive
         }));
 
-    const masReciente = (seccion) =>
-        filas.filter((f) => f.seccion === seccion).sort(masNuevoPrimero)[0];
-    const cv = masReciente("cv");
-    const silabo = masReciente("silabo");
+    const masReciente = (lista, seccion) =>
+        lista.filter((f) => f.seccion === seccion).sort(masNuevoPrimero)[0];
+
+    // El CV se busca en TODAS las filas: así se muestra en su sección
+    // aunque tenga visible = NO
+    const cv = masReciente(todasLasFilas, "cv");
+    const silabo = masReciente(filas, "silabo");
 
     const unidades = (await leerHoja(urlUnidades))
         .filter(esVisible)
@@ -58,7 +64,8 @@ async function cargar() {
         .sort((a, b) => a.numero - b.numero);
 
     const documentos = [
-        cv && { fila: cv, titulo: "Curriculum Vitae", descripcion: "Currículum vitae del estudiante." },
+        // El CV solo entra a "Todos los trabajos" si está visible
+        cv && esVisible(cv) && { fila: cv, titulo: "Curriculum Vitae", descripcion: "Currículum vitae del estudiante." },
         silabo && { fila: silabo, titulo: "Sílabo de la asignatura", descripcion: "Sílabo con las unidades y contenidos del curso." },
     ]
         .filter(Boolean)
