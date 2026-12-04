@@ -1,11 +1,5 @@
 import { useRef } from "react";
-import {
-  motion,
-  useMotionValue,
-  useReducedMotion,
-  useSpring,
-  useTransform,
-} from "framer-motion";
+import { motion, useMotionValue, useReducedMotion, useSpring, useTransform } from "framer-motion";
 
 import { palette } from "../../data/palette";
 
@@ -16,8 +10,8 @@ function Retrato({ imagen, video, chips = [], alt = "Retrato" }) {
   const mx = useMotionValue(0);
   const my = useMotionValue(0);
   const resorte = { stiffness: 140, damping: 16 };
-  const rotateY = useSpring(useTransform(mx, [-0.5, 0.5], [-14, 14]), resorte);
-  const rotateX = useSpring(useTransform(my, [-0.5, 0.5], [12, -12]), resorte);
+  const rotateY = useSpring(useTransform(mx, [-0.5, 0.5], [-12, 12]), resorte);
+  const rotateX = useSpring(useTransform(my, [-0.5, 0.5], [10, -10]), resorte);
 
   const mover = (e) => {
     if (reduce) return;
@@ -36,97 +30,39 @@ function Retrato({ imagen, video, chips = [], alt = "Retrato" }) {
       onMouseMove={mover}
       onMouseLeave={salir}
       className="relative mx-auto"
-      style={{
-        perspective: 1100,
-        height: "min(54vh, 560px)",
-        aspectRatio: "900 / 1612",
-      }}
+      style={{ perspective: 1100, height: "min(50vh, 520px)", aspectRatio: "900 / 1612" }}
     >
-      <motion.div
-        className="absolute -inset-8 rounded-[2.5rem] blur-3xl pointer-events-none"
-        style={{
-          background: `radial-gradient(circle at 25% 15%, rgba(${palette.accentRgb},0.35), transparent 60%), radial-gradient(circle at 80% 85%, rgba(139,92,246,0.4), transparent 60%)`,
-        }}
-        animate={reduce ? undefined : { opacity: [0.55, 1, 0.55] }}
-        transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-      />
+      {/* Sombra de color detrás de la foto */}
+      <div className="absolute inset-0 translate-x-3 translate-y-3 rounded-3xl border-2 border-ink" style={{ backgroundColor: palette.lilac }} />
 
-      <motion.div
-        className="relative w-full h-full"
-        style={{ rotateX, rotateY, transformStyle: "preserve-3d" }}
-      >
+      <motion.div className="relative h-full w-full" style={{ rotateX, rotateY, transformStyle: "preserve-3d" }}>
         <motion.div
-          className="relative w-full h-full"
+          className="relative h-full w-full"
           style={{ transformStyle: "preserve-3d" }}
-          animate={reduce ? undefined : { y: [0, -10, 0] }}
+          animate={reduce ? undefined : { y: [0, -8, 0] }}
           transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
         >
-          <div
-            className="absolute inset-0 rounded-3xl overflow-hidden"
-            style={{
-              border: "1px solid rgba(255,255,255,0.16)",
-              boxShadow: "0 25px 60px rgba(0,0,0,0.5)",
-            }}
-          >
+          <div className="absolute inset-0 overflow-hidden rounded-3xl border-2 border-ink bg-white">
             {video ? (
-              <video
-                src={video}
-                poster={imagen}
-                autoPlay
-                loop
-                muted
-                playsInline
-                className="w-full h-full object-cover"
-              />
+              <video src={video} poster={imagen} autoPlay loop muted playsInline className="h-full w-full object-cover" />
             ) : (
-              <img
-                src={imagen}
-                alt={alt}
-                className="w-full h-full object-cover"
-              />
-            )}
-
-            {!reduce && (
-              <motion.div
-                className="absolute inset-x-0 top-0 h-1/3 pointer-events-none"
-                style={{
-                  background:
-                    "linear-gradient(to bottom, transparent, rgba(255,255,255,0.14), transparent)",
-                }}
-                animate={{ y: ["-100%", "320%"] }}
-                transition={{ duration: 5.5, repeat: Infinity, ease: "linear" }}
-              />
+              <img src={imagen} alt={alt} className="h-full w-full object-cover" />
             )}
           </div>
 
-          {chips.map(({ label, Icon, pos, dur, delay }) => (
+          {chips.map(({ label, Icon, pos, dur, delay }, i) => (
             <motion.div
               key={label}
               className={`absolute ${pos}`}
               style={{ z: 60 }}
               animate={reduce ? undefined : { y: [0, -9, 0] }}
-              transition={{
-                duration: dur,
-                delay,
-                repeat: Infinity,
-                ease: "easeInOut",
-              }}
+              transition={{ duration: dur, delay, repeat: Infinity, ease: "easeInOut" }}
             >
               <span
-                className="font-body inline-flex items-center gap-2 rounded-full px-3.5 py-2 font-semibold backdrop-blur-md"
-                style={{
-                  color: palette.text,
-                  fontSize: "0.75rem",
-                  backgroundColor: "rgba(13,13,16,0.72)",
-                  border: `1px solid rgba(${palette.accentRgb},0.45)`,
-                  boxShadow: `0 0 20px rgba(${palette.accentRgb},0.2)`,
-                }}
+                className="sticker inline-flex items-center gap-2 px-3.5 py-2 text-xs font-extrabold"
+                style={{ backgroundColor: palette.pasteles[(i * 2) % palette.pasteles.length], borderRadius: "999px" }}
               >
-                <Icon
-                  size={14}
-                  strokeWidth={2}
-                  style={{ color: palette.accent }}
-                />
+                <Icon size={14} strokeWidth={2.4} />
                 {label}
               </span>
             </motion.div>

@@ -1,53 +1,19 @@
 import { motion } from "framer-motion";
 
-import AtomMark from "../Hero/AtomMark";
-import { palette } from "../../data/palette";
-import { tipografia } from "../../data/tipografia";
-
-function Cargando() {
+export default function Cargando() {
   return (
-    <div
-      className="min-h-svh flex flex-col items-center justify-center gap-6"
-      style={{ backgroundColor: palette.bg }}
-      role="status"
-      aria-label="Cargando"
-    >
-      <div
-        className="w-24 h-24"
-        style={{
-          color: palette.accent,
-          filter: `drop-shadow(0 0 14px rgba(${palette.accentRgb},0.4))`,
+    <div className="flex min-h-svh flex-col items-center justify-end gap-4 bg-paper pb-[38svh]">
+      <motion.div
+        className="h-12 w-12 rounded-full border-2 border-ink bg-bubble"
+        animate={{ y: [0, -110, 0] }}
+        transition={{
+          duration: 0.9,
+          repeat: Infinity,
+          ease: ["easeOut", "easeIn"],
         }}
-      >
-        <AtomMark className="w-full h-full" />
-      </div>
-
-      <div className="flex flex-col items-center gap-3">
-        <p
-          className="font-display uppercase"
-          style={{ color: palette.muted, ...tipografia.etiqueta }}
-        >
-          Cargando portafolio
-        </p>
-
-        {/* Barra de progreso indeterminada */}
-        <div
-          className="w-40 h-[3px] rounded-full overflow-hidden"
-          style={{ backgroundColor: "rgba(255,255,255,0.08)" }}
-        >
-          <motion.div
-            className="h-full w-1/3 rounded-full"
-            style={{
-              backgroundColor: palette.accent,
-              boxShadow: `0 0 10px rgba(${palette.accentRgb},0.7)`,
-            }}
-            animate={{ x: ["-100%", "300%"] }}
-            transition={{ duration: 1.3, repeat: Infinity, ease: "easeInOut" }}
-          />
-        </div>
-      </div>
+      />
+      <div className="h-1.5 w-28 rounded-full bg-ink" />
+      <p className="font-semibold text-muted">Preparando el portafolio…</p>
     </div>
   );
 }
-
-export default Cargando;

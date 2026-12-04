@@ -3,20 +3,9 @@ import { motion } from "framer-motion";
 import Retrato from "./Retrato";
 import CvCard from "./CvCard";
 import yo from "../../assets/yo.jpg";
-import { palette } from "../../data/palette";
 import { chips } from "../../data/chips";
 import { useContenido } from "../../hooks/useContenido";
-import { tipografia } from "../../data/tipografia";
 import { profile } from "../../data/profile";
-
-const container = {
-  hidden: {},
-  visible: { transition: { staggerChildren: 0.14 } },
-};
-const item = {
-  hidden: { opacity: 0, y: 22 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: "easeOut" } },
-};
 
 function Sobre() {
   const { cv } = useContenido();
@@ -27,16 +16,15 @@ function Sobre() {
   return (
     <section
       id="sobre"
-      className="scroll-mt-16 min-h-[calc(100svh-4rem)] flex items-center overflow-hidden px-6 sm:px-12 lg:px-16 py-12"
-      style={{ borderTop: "1px solid rgba(255,255,255,0.06)" }}
+      className="flex min-h-svh items-center overflow-x-clip border-y-2 border-ink bg-pink/60 px-6 pb-10 pt-24"
     >
-      <div className="w-full max-w-7xl mx-auto grid lg:grid-cols-[0.8fr_1.2fr] gap-14 lg:gap-20 items-center">
+      <div className="mx-auto grid w-full max-w-6xl items-center gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
         <motion.div
           initial={{ opacity: 0, scale: 0.94 }}
           whileInView={{ opacity: 1, scale: 1 }}
           viewport={{ once: true, amount: 0.3 }}
-          transition={{ duration: 0.7, ease: "easeOut" }}
-          className="order-2 lg:order-1 px-6 sm:px-10"
+          transition={{ duration: 0.6, ease: "easeOut" }}
+          className="order-2 px-6 sm:px-10 lg:order-1"
         >
           <Retrato
             imagen={yo}
@@ -46,44 +34,21 @@ function Sobre() {
           />
         </motion.div>
 
-        {/* Texto y CV */}
         <motion.div
-          variants={container}
-          initial="hidden"
-          whileInView="visible"
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.3 }}
-          className="order-1 lg:order-2 flex flex-col items-start"
+          transition={{ duration: 0.6, ease: "easeOut" }}
+          className="order-1 flex flex-col items-start lg:order-2"
         >
-          <motion.p
-            variants={item}
-            className="font-display uppercase"
-            style={{ color: palette.accent, ...tipografia.etiqueta }}
-          >
-            Perfil
-          </motion.p>
-
-          <motion.h2
-            variants={item}
-            className="font-display font-bold mt-2"
-            style={{
-              color: palette.text,
-              ...tipografia.titulo,
-            }}
-          >
+          <h2 className="font-display text-3xl font-bold sm:text-4xl">
             Sobre mí
-          </motion.h2>
+          </h2>
+          <p className="mt-5 max-w-xl text-lg leading-relaxed">{texto}</p>
 
-          <motion.p
-            variants={item}
-            className="font-body mt-5 max-w-xl leading-relaxed"
-            style={{ color: palette.muted, ...tipografia.descripcion }}
-          >
-            {texto}
-          </motion.p>
-
-          <motion.div variants={item} className="mt-8 w-full">
+          <div className="mt-8 w-full">
             <CvCard cv={cv} />
-          </motion.div>
+          </div>
         </motion.div>
       </div>
     </section>

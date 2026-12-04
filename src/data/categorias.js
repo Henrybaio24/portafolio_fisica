@@ -1,12 +1,13 @@
+// Cada categoría tiene un color pastel (se usa como fondo de tarjetas y barras).
 export const categorias = [
-    { id: "individual", label: "Individual", color: "#60a5fa" },
-    { id: "grupal", label: "Grupal", color: "#a78bfa" },
-    { id: "mapas", label: "Mapas mentales", color: "#34d399" },
-    { id: "pruebas", label: "Pruebas", color: "#fb7185" },
-    { id: "diapositivas", label: "Diapositivas", color: "#fb923c" },
-    { id: "laboratorios", label: "Laboratorios", color: "#22d3ee" },
-    { id: "ensayos", label: "Ensayos", color: "#e879f9" },
-    { id: "documentos", label: "Documentos", color: "#94a3b8" },
+    { id: "individual", label: "Individual", color: "#FFF1A8" },
+    { id: "grupal", label: "Grupal", color: "#D8CCFF" },
+    { id: "mapas", label: "Mapas mentales", color: "#B9F0D3" },
+    { id: "pruebas", label: "Pruebas", color: "#FFC6DD" },
+    { id: "diapositivas", label: "Diapositivas", color: "#FFD3B5" },
+    { id: "laboratorios", label: "Laboratorios", color: "#CBF0A8" },
+    { id: "ensayos", label: "Ensayos", color: "#F6C9F0" },
+    { id: "documentos", label: "Documentos", color: "#E4E0EE" },
 ];
 
 export function conAlpha(hex, alpha) {

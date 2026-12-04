@@ -1,16 +1,9 @@
 import { useState } from "react";
-import { motion } from "framer-motion";
 import { Download, Eye, FileText } from "lucide-react";
 
 import { urlDescargar, urlVer, urlVista } from "../../utils/archivos";
-import { palette } from "../../data/palette";
 
-function ArchivoCard({
-  etiqueta,
-  titulo,
-  archivo,
-  vacio = "Aún no se ha agregado",
-}) {
+function ArchivoCard({ etiqueta, titulo, archivo, vacio = "Aún no se ha agregado", color = "#FFFFFF" }) {
   const [fallo, setFallo] = useState(false);
 
   const vista = archivo ? urlVista(archivo.archivo, archivo.vista, 240) : null;
@@ -18,105 +11,56 @@ function ArchivoCard({
   const descargar = archivo ? urlDescargar(archivo.archivo) : null;
 
   return (
-    <motion.div
-      whileHover={{ y: -3 }}
-      className="rounded-2xl p-4 flex gap-4 items-center max-w-md"
-      style={{
-        backgroundColor: "rgba(255,255,255,0.03)",
-        border: "1px solid rgba(255,255,255,0.1)",
-      }}
-    >
-      {/* Imagen previa */}
+    <div className="sticker flex max-w-md items-center gap-4 p-4" style={{ backgroundColor: color }}>
       <a
         href={ver ?? undefined}
         target="_blank"
         rel="noopener noreferrer"
         aria-label={`Ver ${titulo}`}
-        className="relative shrink-0 w-24 rounded-lg overflow-hidden block"
-        style={{
-          aspectRatio: "3 / 4",
-          border: "1px solid rgba(255,255,255,0.14)",
-          pointerEvents: ver ? "auto" : "none",
-        }}
+        className="relative block w-24 shrink-0 overflow-hidden rounded-lg border-2 border-ink bg-white"
+        style={{ aspectRatio: "3 / 4", pointerEvents: ver ? "auto" : "none" }}
       >
         {vista && !fallo ? (
           <img
             src={vista}
             alt=""
-            className="w-full h-full object-cover object-top"
+            className="h-full w-full object-cover object-top"
             referrerPolicy="no-referrer"
             onError={() => setFallo(true)}
           />
         ) : (
-          <div
-            className="w-full h-full flex items-center justify-center"
-            style={{
-              background: `linear-gradient(135deg, rgba(${palette.accentRgb},0.22), rgba(${palette.accentRgb},0.04))`,
-              color: palette.accent,
-            }}
-          >
-            <FileText size={32} strokeWidth={1.4} />
+          <div className="flex h-full w-full items-center justify-center bg-lemon">
+            <FileText size={32} strokeWidth={1.6} />
           </div>
         )}
       </a>
 
       <div className="min-w-0">
-        <p
-          className="font-display uppercase"
-          style={{
-            color: palette.accent,
-            fontSize: "0.6rem",
-            letterSpacing: "0.14em",
-          }}
-        >
-          {etiqueta}
-        </p>
-        <h3
-          className="font-body font-semibold mt-1"
-          style={{ color: palette.text, fontSize: "1rem" }}
-        >
-          {titulo}
-        </h3>
-        <p
-          className="font-body mt-1"
-          style={{ color: palette.muted, fontSize: "0.75rem" }}
-        >
-          {archivo ? "Se abre en una pestaña nueva" : vacio}
-        </p>
+        <p className="text-xs font-bold text-ink/70">{etiqueta}</p>
+        <h3 className="mt-0.5 text-lg font-extrabold leading-snug">{titulo}</h3>
+        <p className="mt-1 text-xs font-semibold text-ink/70">{archivo ? "Se abre en una pestaña nueva" : vacio}</p>
 
         {archivo && (
-          <div className="flex flex-wrap gap-2 mt-3">
+          <div className="mt-3 flex flex-wrap gap-2">
             <a
               href={ver}
               target="_blank"
               rel="noopener noreferrer"
-              className="font-body inline-flex items-center gap-1.5 rounded-full px-4 py-2 font-bold transition-shadow hover:shadow-[0_0_22px_rgba(242,184,75,0.4)]"
-              style={{
-                backgroundColor: palette.accent,
-                color: palette.bg,
-                fontSize: "0.75rem",
-              }}
+              className="inline-flex items-center gap-1.5 rounded-full border-2 border-ink bg-bubble px-4 py-1.5 text-sm font-bold"
             >
-              <Eye size={14} strokeWidth={2.2} />
-              Ver
+              <Eye size={15} strokeWidth={2.4} /> Ver
             </a>
             <a
               href={descargar}
               download
-              className="font-body inline-flex items-center gap-1.5 rounded-full px-4 py-2 font-semibold transition-colors hover:bg-white/5"
-              style={{
-                color: palette.text,
-                border: "1px solid rgba(255,255,255,0.18)",
-                fontSize: "0.75rem",
-              }}
+              className="inline-flex items-center gap-1.5 rounded-full border-2 border-ink bg-white px-4 py-1.5 text-sm font-bold"
             >
-              <Download size={14} strokeWidth={2} />
-              Descargar
+              <Download size={15} strokeWidth={2.4} /> Descargar
             </a>
           </div>
         )}
       </div>
-    </motion.div>
+    </div>
   );
 }
 

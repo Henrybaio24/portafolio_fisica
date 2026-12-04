@@ -4,4 +4,53 @@
   --font-display: 'Unbounded', system-ui, sans-serif;
   --font-body: 'Manrope', system-ui, sans-serif;
   --font-mono-formula: 'JetBrains Mono', monospace;
+
+  --color-paper: #FBFAFF;
+  --color-ink: #2B2540;
+  --color-muted: #6B6483;
+  --color-bubble: #C38FFF;
+  --color-lemon: #FFF1A8;
+  --color-mint: #B9F0D3;
+  --color-pink: #FFC6DD;
+  --color-peach: #FFD3B5;
+  --color-lilac: #D8CCFF;
+}
+
+/* Tarjeta "sticker": borde marcado y sombra sólida */
+@utility sticker {
+  border: 2px solid var(--color-ink);
+  border-radius: 1.25rem;
+  box-shadow: 4px 4px 0 0 var(--color-ink);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--color-paper);
+  color: var(--color-ink);
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-ink);
+  outline-offset: 3px;
+}
+
+/* En pantallas grandes, cada sección se "pega" suavemente a la pantalla */
+@media (min-width: 1024px) {
+  html {
+    scroll-snap-type: y proximity;
+  }
+
+  section[id] {
+    scroll-snap-align: start;
+  }
 }
