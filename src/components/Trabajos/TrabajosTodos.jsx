@@ -29,14 +29,16 @@ function Filtro({ label, count, color, activo, onClick }) {
     <button
       onClick={onClick}
       aria-pressed={activo}
-      className="inline-flex items-center gap-2 rounded-full border-2 border-ink px-3.5 py-1.5 text-sm font-bold transition-transform hover:-translate-y-0.5"
+      className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border-2 border-ink px-3 py-1 text-[0.8rem] font-bold transition-transform hover:-translate-y-0.5"
       style={{
         backgroundColor: activo ? color : "#FFFFFF",
         boxShadow: activo ? "3px 3px 0 0 #2B2540" : "none",
       }}
     >
       {label}
-      <span className="font-mono-formula text-xs opacity-70">{count}</span>
+      <span className="font-mono-formula text-[0.68rem] opacity-70">
+        {count}
+      </span>
     </button>
   );
 }
@@ -187,7 +189,7 @@ function TrabajosTodos({ onVolver, inicial = "todos" }) {
         </div>
       </header>
 
-      <div className="mt-6 flex flex-wrap gap-2">
+      <div className="mt-5 flex flex-nowrap gap-1.5 overflow-x-auto pb-2 pr-1 pt-1 [scrollbar-width:thin]">
         <Filtro
           label="Todos"
           count={buscados.length}

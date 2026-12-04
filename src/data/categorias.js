@@ -7,6 +7,8 @@ export const categorias = [
     { id: "diapositivas", label: "Diapositivas", color: "#FFD3B5" },
     { id: "laboratorios", label: "Laboratorios", color: "#CBF0A8" },
     { id: "ensayos", label: "Ensayos", color: "#F6C9F0" },
+    { id: "centrofisica", label: "Centro de Física", color: "#FFB8A8" },
+    { id: "rubricas", label: "Rúbricas", color: "#B8E6DE" },
     { id: "documentos", label: "Documentos", color: "#E4E0EE" },
 ];
 
