@@ -5,6 +5,7 @@ import { ArrowRight } from "lucide-react";
 import { categorias } from "../../data/categorias";
 import { useContenido } from "../../hooks/useContenido";
 import { palette } from "../../data/palette";
+import { esPortada } from "../../utils/portadas";
 
 /* Número que sube de 0 hasta su valor */
 function ContadorAnimado({ valor }) {
@@ -21,7 +22,8 @@ function ContadorAnimado({ valor }) {
 }
 
 function TrabajosResumen({ onVerTodos }) {
-  const { trabajos } = useContenido();
+  const { trabajos: archivos } = useContenido();
+  const trabajos = archivos.filter((t) => !esPortada(t)); // las portadas no cuentan como trabajos
   const total = trabajos.length;
   const conteo = categorias.map((c) => ({
     ...c,
