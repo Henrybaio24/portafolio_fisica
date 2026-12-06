@@ -122,9 +122,18 @@ function TrabajosTodos({ onVolver, inicial = "todos" }) {
       : buscados.filter((t) => t.categoria === filtro);
 
   // 3) Orden por fecha (copia, para no mutar el original)
-  const visibles = [...porCategoria].sort((a, b) =>
-    orden === "nuevos" ? tiempo(b) - tiempo(a) : tiempo(a) - tiempo(b),
-  );
+  const visibles = [...porCategoria].sort((a, b) => {
+    const porFecha =
+      orden === "nuevos" ? tiempo(b) - tiempo(a) : tiempo(a) - tiempo(b);
+    if (porFecha !== 0) return porFecha;
+    // Mismo día: por título con los números en orden natural (1, 2, 3, 4... 10).
+    // "Más nuevos" va de la prueba 4 a la 1, y "Más viejos" de la 1 a la 4.
+    const porTitulo = (a.titulo ?? "").localeCompare(b.titulo ?? "", "es", {
+      numeric: true,
+      sensitivity: "base",
+    });
+    return orden === "nuevos" ? -porTitulo : porTitulo;
+  });
 
   // Portada de la vista: la general en "Todos" y la de su categoría en cada filtro.
   // Va siempre primera y no aparece mientras se busca.
