@@ -2,7 +2,8 @@ import { memo, useState } from "react";
 import { motion } from "framer-motion";
 import { Eye } from "lucide-react";
 
-import { TIPOS, formatearFecha } from "./tipos";
+import { TIPOS } from "../../data/tipos";
+import { formatearFecha } from "../../utils/fechas";
 import { urlVer, urlVista } from "../../utils/archivos";
 
 function TrabajoCard({ trabajo, categoria }) {
@@ -17,7 +18,11 @@ function TrabajoCard({ trabajo, categoria }) {
   const ver = urlVer(trabajo.archivo);
 
   return (
-    <motion.article whileHover={{ y: -4 }} transition={{ duration: 0.2 }} className="sticker flex h-full flex-col overflow-hidden bg-white">
+    <motion.article
+      whileHover={{ y: -4 }}
+      transition={{ duration: 0.2 }}
+      className="sticker flex h-full flex-col overflow-hidden bg-white"
+    >
       <a
         href={ver}
         target="_blank"
@@ -64,10 +69,19 @@ function TrabajoCard({ trabajo, categoria }) {
           {categoria.label}
         </span>
         <h3 className="font-extrabold leading-snug">{trabajo.titulo}</h3>
-        <p className="line-clamp-2 text-sm font-semibold text-muted">{trabajo.descripcion}</p>
+        <p className="line-clamp-2 text-sm font-semibold text-muted">
+          {trabajo.descripcion}
+        </p>
         <div className="mt-auto flex items-center justify-between pt-3">
-          <span className="text-xs font-bold text-muted">{formatearFecha(trabajo.fecha)}</span>
-          <a href={ver} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-sm font-extrabold hover:underline">
+          <span className="text-xs font-bold text-muted">
+            {formatearFecha(trabajo.fecha)}
+          </span>
+          <a
+            href={ver}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 text-sm font-extrabold hover:underline"
+          >
             <Eye size={14} strokeWidth={2.4} /> Ver
           </a>
         </div>

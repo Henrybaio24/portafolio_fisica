@@ -20,6 +20,12 @@ const urlUnidades = urlHoja("unidades");
 const usarSheet = Boolean(urlArchivos);
 const respaldo = usarSheet ? vacio : local;
 
+// "SI", "Sí", "si", "X", "1"... todo eso cuenta como que sí (sin importar tildes ni mayúsculas)
+const esSi = (v) =>
+    ["si", "x", "1", "true", "yes", "verdadero"].includes(
+        String(v || "").trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, ""),
+    );
+
 const esVisible = (f) => (f.visible || "SI").toUpperCase() !== "NO";
 const masNuevoPrimero = (a, b) => (b.fecha || "").localeCompare(a.fecha || "");
 
@@ -43,6 +49,7 @@ async function cargar() {
             fecha: f.fecha,
             archivo: f.enlace,
             vista: null, // la imagen previa sale sola del enlace de Drive
+            destacado: esSi(f.destacado),
         }));
 
     const masReciente = (lista, seccion) =>
