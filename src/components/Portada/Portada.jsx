@@ -45,7 +45,6 @@ function Carnet() {
           {iniciales}
         </span>
         <div className="min-w-0">
-          <p className="text-xs font-bold">Carnet de estudiante</p>
           <p className="font-extrabold leading-tight">{profile.nombre}</p>
         </div>
       </div>

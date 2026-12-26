@@ -141,3 +141,139 @@ export function EspacioR3() {
     </Lienzo>
   );
 }
+
+/* Movimiento rectilíneo uniforme: un carrito que avanza con velocidad constante */
+export function MovimientoRectilineo() {
+  return (
+    <Lienzo>
+      <line x1="8" y1="80" x2="152" y2="80" stroke={INK} strokeWidth="2.5" />
+      {[20, 50, 80, 110, 140].map((x) => (
+        <line
+          key={x}
+          x1={x}
+          y1="80"
+          x2={x}
+          y2="86"
+          stroke={INK}
+          strokeWidth="2"
+        />
+      ))}
+      {[16, 46, 76].map((x) => (
+        <rect
+          key={x}
+          x={x}
+          y="56"
+          width="30"
+          height="16"
+          rx="3"
+          fill="#FFF1A8"
+          stroke={INK}
+          strokeWidth="2"
+          opacity="0.4"
+        />
+      ))}
+      <rect
+        x="104"
+        y="54"
+        width="32"
+        height="18"
+        rx="3"
+        fill="#B9F0D3"
+        stroke={INK}
+        strokeWidth="2.5"
+      />
+      <circle
+        cx="113"
+        cy="74"
+        r="5"
+        fill="#fff"
+        stroke={INK}
+        strokeWidth="2.5"
+      />
+      <circle
+        cx="128"
+        cy="74"
+        r="5"
+        fill="#fff"
+        stroke={INK}
+        strokeWidth="2.5"
+      />
+      <Trazo d="M104 38 L142 38" ancho={4} retraso={0.2} />
+      <polygon
+        points={punta(104, 38, 148, 38, 11)}
+        fill={ACENTO}
+        stroke={INK}
+        strokeWidth="2"
+        strokeLinejoin="round"
+      />
+    </Lienzo>
+  );
+}
+
+/* Movimiento acelerado: gráfica velocidad-tiempo; la pendiente es la aceleración y el área, el desplazamiento */
+export function Aceleracion() {
+  return (
+    <Lienzo>
+      <polygon
+        points="24,84 24,74 140,22 140,84"
+        fill="#FFF1A8"
+        opacity="0.9"
+      />
+      <line x1="14" y1="84" x2="152" y2="84" stroke={INK} strokeWidth="2" />
+      <line x1="24" y1="92" x2="24" y2="10" stroke={INK} strokeWidth="2" />
+      <Trazo d="M140 22 L140 84" ancho={2} punteado="4 4" />
+      <Trazo d="M24 74 L140 22" ancho={4} retraso={0.2} />
+      <circle
+        cx="140"
+        cy="22"
+        r="5"
+        fill={ACENTO}
+        stroke={INK}
+        strokeWidth="2"
+      />
+    </Lienzo>
+  );
+}
+
+/* Movimiento circular: posición, velocidad tangente y aceleración hacia el centro */
+export function MovimientoCircular() {
+  return (
+    <Lienzo>
+      <circle
+        cx="80"
+        cy="54"
+        r="34"
+        fill="#B9F0D3"
+        opacity="0.6"
+        stroke={INK}
+        strokeWidth="2"
+        strokeDasharray="5 5"
+      />
+      <circle cx="80" cy="54" r="3" fill={INK} />
+      <Trazo d="M106 32 L90 11" ancho={4} retraso={0.2} />
+      <polygon
+        points={punta(106, 32, 88, 9, 11)}
+        fill={ACENTO}
+        stroke={INK}
+        strokeWidth="2"
+        strokeLinejoin="round"
+      />
+      <Trazo d="M106 32 L90 45" color="#2FBF8A" ancho={4} retraso={0.4} />
+      <polygon
+        points={punta(106, 32, 86, 48, 11)}
+        fill="#2FBF8A"
+        stroke={INK}
+        strokeWidth="2"
+        strokeLinejoin="round"
+      />
+      <circle
+        cx="106"
+        cy="32"
+        r="6"
+        fill="#FFF1A8"
+        stroke={INK}
+        strokeWidth="2.5"
+      />
+    </Lienzo>
+  );
+}

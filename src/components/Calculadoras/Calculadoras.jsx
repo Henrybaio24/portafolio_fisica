@@ -1,21 +1,36 @@
+import { useState } from "react";
 import { motion } from "framer-motion";
 import { Calculator, ExternalLink } from "lucide-react";
 
-import { EspacioR3, SumaVectores, Vectores2D } from "./Ilustraciones";
+import {
+  Aceleracion,
+  EspacioR3,
+  MovimientoCircular,
+  MovimientoRectilineo,
+  SumaVectores,
+  Vectores2D,
+} from "./Ilustraciones";
 import { calculadoras } from "../../data/calculadoras";
 import { palette } from "../../data/palette";
 
-const VISTAS = { vectores2d: Vectores2D, suma: SumaVectores, r3: EspacioR3 };
+const VISTAS = {
+  vectores2d: Vectores2D,
+  suma: SumaVectores,
+  r3: EspacioR3,
+  mru: MovimientoRectilineo,
+  mrua: Aceleracion,
+  circular: MovimientoCircular,
+};
 
 function Tarjeta({ calc, color, indice }) {
   const Vista = VISTAS[calc.vista];
+  const externa = Boolean(calc.autor);
 
   return (
     <motion.li
       initial={{ opacity: 0, y: 24 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.2 }}
-      transition={{ duration: 0.5, delay: indice * 0.1 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.45, delay: indice * 0.08 }}
       whileHover={{ y: -6 }}
       className="sticker flex flex-col overflow-hidden"
       style={{ backgroundColor: color }}
@@ -50,13 +65,19 @@ function Tarjeta({ calc, color, indice }) {
         <p className="mt-1.5 flex-1 text-sm font-semibold leading-relaxed text-ink/80">
           {calc.descripcion}
         </p>
+        {externa && (
+          <p className="mt-2 text-xs font-bold text-ink/70">
+            Creado por {calc.autor}
+          </p>
+        )}
         <a
           href={calc.enlace}
           target="_blank"
           rel="noopener noreferrer"
           className="mt-4 inline-flex items-center gap-2 self-start rounded-full border-2 border-ink bg-bubble px-5 py-2 text-sm font-extrabold transition-transform hover:-translate-y-0.5"
         >
-          Abrir calculadora <ExternalLink size={14} strokeWidth={2.6} />
+          {externa ? "Abrir simulador" : "Abrir calculadora"}{" "}
+          <ExternalLink size={14} strokeWidth={2.6} />
         </a>
       </div>
     </motion.li>
@@ -64,21 +85,63 @@ function Tarjeta({ calc, color, indice }) {
 }
 
 function Calculadoras() {
+  // Las que tienen "autor" las hizo otra persona: van aparte, con su crédito
+  const propias = calculadoras.filter((c) => !c.autor);
+  const externas = calculadoras.filter((c) => c.autor);
+  const [pestana, setPestana] = useState(
+    propias.length ? "propias" : "externas",
+  );
+  const hayDos = propias.length > 0 && externas.length > 0;
+  const lista = pestana === "propias" ? propias : externas;
+
+  const pestanas = [
+    ["propias", "Mis calculadoras", propias.length],
+    ["externas", "Simuladores de otros autores", externas.length],
+  ];
+
   return (
     <section
       id="calculadoras"
       className="flex min-h-svh items-center border-y-2 border-ink bg-mint/60 px-6 pb-10 pt-24"
     >
       <div className="mx-auto w-full max-w-6xl">
-        <h2 className="font-display text-3xl font-bold sm:text-4xl">
-          Calculadoras
-        </h2>
-        <p className="mt-3 max-w-xl text-lg font-semibold">
-          Herramientas que diseñe y utilice para resolver problemas de física.
-          Cada una se abre en una pestaña nueva.
-        </p>
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <h2 className="font-display text-3xl font-bold sm:text-4xl">
+              Calculadoras
+            </h2>
+            <p className="mt-4 max-w-md text-lg text-muted">
+              {pestana === "propias"
+                ? "Herramientas creadas para resolver problemas de física."
+                : "Simuladores externos para resolver problemas de física."}{" "}
+            </p>
+          </div>
 
-        {calculadoras.length === 0 ? (
+          {hayDos && (
+            <div
+              className="flex flex-wrap gap-3"
+              role="tablist"
+              aria-label="Tipo de herramienta"
+            >
+              {pestanas.map(([id, nombre, cantidad]) => (
+                <button
+                  key={id}
+                  role="tab"
+                  aria-selected={pestana === id}
+                  onClick={() => setPestana(id)}
+                  className={`sticker px-5 py-2 text-sm font-extrabold transition-colors ${pestana === id ? "bg-ink text-white" : "bg-white"}`}
+                >
+                  {nombre}{" "}
+                  <span className="font-mono-formula opacity-70">
+                    {cantidad}
+                  </span>
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
+
+        {lista.length === 0 ? (
           <div className="sticker mt-8 flex flex-col items-center bg-lemon px-6 py-12 text-center">
             <span className="flex h-16 w-16 items-center justify-center rounded-full border-2 border-ink bg-white">
               <Calculator size={30} strokeWidth={2} />
@@ -90,8 +153,11 @@ function Calculadoras() {
             </p>
           </div>
         ) : (
-          <ul className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {calculadoras.map((c, i) => (
+          <ul
+            key={pestana}
+            className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3"
+          >
+            {lista.map((c, i) => (
               <Tarjeta
                 key={c.enlace}
                 calc={c}

@@ -1,11 +1,11 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 
-import TrabajosResumen from "./TrabajosResumen";
+import TrabajosVitrina from "./TrabajosVitrina";
 import TrabajosTodos from "./TrabajosTodos";
 
-// La sección muestra las estadísticas. "Ver todos" (o tocar una categoría)
-// abre la galería a pantalla completa, encima de todo.
+// La sección es una vitrina con los mejores trabajos. "Ver todos los trabajos"
+// abre la galería completa (con buscador y filtros) a pantalla completa, encima de todo.
 function Trabajos() {
   const [galeria, setGaleria] = useState(null); // null = cerrada, o id de categoría / "todos"
 
@@ -24,9 +24,12 @@ function Trabajos() {
 
   return (
     <>
-      <section id="trabajos" className="flex min-h-svh items-center border-t-2 border-ink bg-lilac/50 px-6 pb-10 pt-24">
+      <section
+        id="trabajos"
+        className="flex min-h-svh items-center border-t-2 border-ink bg-lilac/50 px-6 pb-10 pt-24"
+      >
         <div className="mx-auto w-full max-w-6xl">
-          <TrabajosResumen onVerTodos={setGaleria} />
+          <TrabajosVitrina onVerTodos={setGaleria} />
         </div>
       </section>
 
@@ -39,7 +42,10 @@ function Trabajos() {
             exit={{ opacity: 0, y: 24 }}
             transition={{ duration: 0.3, ease: "easeOut" }}
           >
-            <TrabajosTodos inicial={galeria} onVolver={() => setGaleria(null)} />
+            <TrabajosTodos
+              inicial={galeria}
+              onVolver={() => setGaleria(null)}
+            />
           </motion.div>
         )}
       </AnimatePresence>
